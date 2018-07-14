@@ -1,0 +1,12 @@
+**How to build the FW?**
+***
+In order to compilethe program , you must do the following :
+
+Open OpenSTM32 (SW4STM32) toolchain (you can download installer for your OS here. You shall be register to download it for free the workspace location must be the root folder in the git repo then In ProjectExplorer, import an existing project into workspace : MPMD_3dPrinter Rebuild all files in Release Mode and load your image into target memory
+
+There are two relevant #define options for debugging on actual hardware: STM32_USE_BOOTLOADER in main.h determines whether the program will be compiled for loading by a bootloader. See bootloader binary for more information. If you are debugging on the actual printer you can comment this line out. STM32_USE_USB_CDC in configuration.h determines whether the program will use the USB CDC Virtual COM Port for communication or USART2 (located on the 5 pin molex connector on the bottom of the board) for communications. I had experimented with using the UART directly earlier on to see if it would be a lower latency connection for interfacing with a raspberry pi, but ended up using the USB interface instead. There may still be some gains to be made, especially on lower-powered raspberry pi zero w boards, but it would take some work and soldering skills to make this work.
+
+**How to debug the FW?**
+***
+Debugging directly on the printer hardware requires access to the 4-pin SWD jumper on the bottom of the board. You will need to solder on some header pins to connect directly. I use an ST-link V2 as my debugger, but any OpenOCD compatible Cortex M-class debugger should work fine.
+The MCU on this board has been locked down with the security read-out protection set to level 1, meaning that any attempt to re-flash any memory location or change the security bits results in a full erase of the flash memory. Therefore care should be taken when going down the route of debugging directly on the actual printer. I've included the original bootloader that I was able to extract so that you can restore the stock software without risking bricking your printer. To enable debugging on the board with an ST-link debugger, you will need to start the STM32 ST-LINK utility and change the Read Out Protection level to 0. This will trigger a full erase, but will allow you to debug the firmware directly.
