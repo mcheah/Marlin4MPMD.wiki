@@ -2,7 +2,7 @@
 
 The binary of the Marlin4MPMD firmware is found under [firmware binaries](https://github.com/mcheah/Marlin4MPMD/tree/master/firmware%20binaries)\firmware.bin. Also in this folder is the two stock firmwares as provided by [mpminidelta.com](http://mpminidelta.com), these can be re-loaded at any time by the following instructions. To load the binary onto your printer:
 
-** Several people have had trouble formatting their SD cards using MacOS in a way that the printer can load the firmware.  At this time I recommend only formatting using Windows with the following settings: **
+**Several people have had trouble formatting their SD cards using MacOS in a way that the printer can load the firmware.  At this time I recommend only formatting using Windows with the following settings:**
 
 [[images/format_fat32.png]]
 
