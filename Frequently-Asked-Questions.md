@@ -75,3 +75,6 @@ Because thermal runway protection is enabled, if the printer detects that the te
 
 **15. Running G29 now probes too many points, this takes too long on every print.  G29 P0 doesn't work anymore.
 I've changed the way mesh bed leveling is done compared to the stock firmware.  I don't think it makes sense to extrapolate 3 points to the full bed to fix leveling issues.  See [[Calibration]] for more details.**
+
+**16. Do I still need the Malyan Connection Fix plugin for Octoprint?**
+No, I do not believe so.  I use a different USB serial driver that does not have the same issues with python connection issues.
