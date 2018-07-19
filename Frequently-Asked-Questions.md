@@ -55,8 +55,16 @@ I tried my best to extract the original thermistor curve from the original softw
 **9. My prints are freezing halfway through the print!  How do I fix this?**
 These issues are typically caused by printing over USB and mostly can be solved by switching to printing from the SD card.  Some software works better than others, I have had good experiences with both pronterface and octoprint on windows/raspberry pi.  Cura specifically has caused me some problems even on the stock firmware due to the way they queue up messages, therefore I cannot recommend it for streaming g-code.  Additionally, if the Cura USBPrinting.py plugin is enabled it will try to steal the COM connection from pronterface or any other software, so I recommend disabling it through the Toolbox->Browse Packages menu.  I have heard of issues with repetier host as well, but I have never used it so cannot confirm.  Additionally, your USB cable can come loose and this will screw up the message queue, so make sure your cables are good and secure.  If you get freezes halfway through your prints and the LED's are blinking quickly, please submit an an [issue](https://github.com/mcheah/Marlin4MPMD/issues) to describe what you were doing at the time of failure.
 
-**10.  My print dimensions are all out of whack and the printhead immediately crashes into the bed or the towers!**
-Check that your steps per mm values are set correctly.  See [this page](https://www.mpminidelta.com/howto/steps_per_unit_mm) for more info.  Later hardware versions of the MPMD used a different stepper driver chip that supports 16x microstepping so the values will be double that of the defaults.  
+**10.  My print dimensions are all out of whack and the printhead immediately crashes into the bed or the towers!  When I run G29, I get values around -120mm or less.  What the heck is going on?**
+Monoprice issued a later hardware revision that changed the stepper driver chip to 1/16x microstepping.  If your original firmware was V43 or later (the value is displayed on powerup) your machine uses 1/16 microstepping.
+Check that your steps per mm values are set correctly.  See [this page](https://www.mpminidelta.com/howto/steps_per_unit_mm) for more info.
+You will need to issue:
+```
+M92 X114.28 Y114.28 Z114.28 E97
+M500
+```
+
+to save the values to "EEPROM."  This requires a compatible SD card, see #4 for more information.
 
 **11. I'm getting a bunch of weird messages like {S:I} and -{TT:000}, what's going on?**
 Try upgrading to 1.2.1 or newer.  These are debug status messages to show the communication between the printer and the LCD screen.  I enabled these previously to troubleshoot a problem where the LCD screen would screw up prints half-way through.  These messages can be disabled by issuing `M111 S0`.  To turn them on issue `M111 S16`.  If you want to send arbitrary messages to the LCD, you can issue `M117 \{Command Text\}`.  See [here](https://mpselectmini.com/communications) or [here](https://www.companje.nl/malyan.html) for more details on the command protocol.
@@ -78,3 +86,10 @@ I've changed the way mesh bed leveling is done compared to the stock firmware.  
 
 **16. Do I still need the Malyan Connection Fix plugin for Octoprint?**
 No, I do not believe so.  I use a different USB serial driver that does not have the same issues with python connection issues.
+**17. I want to revert to the stock firmware, how do I do that?**
+To revert to the stock firmware, you will need to rename [stock V37 firmware.bin](
+https://github.com/mcheah/Marlin4MPMD/raw/master/firmware%20binaries/stock%20v37%20firmware.bin) or [stock V41 firmware.bin](https://github.com/mcheah/Marlin4MPMD/raw/master/firmware%20binaries/stock%20v37%20firmware.bin) to "firmware.bin" and copy to the SD card using the [[Installation]] instructions.  I do not have access to the V43 and V45 firmwares that are floating in the wild, but the V41 firmwares should be forward-compatible _if_ you update the correct steps per mm values by running:
+```
+M92 X114.28 Y114.28 Z114.28 E97
+M500
+```
