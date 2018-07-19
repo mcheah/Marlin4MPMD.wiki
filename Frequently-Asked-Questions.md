@@ -93,3 +93,6 @@ https://github.com/mcheah/Marlin4MPMD/raw/master/firmware%20binaries/stock%20v37
 M92 X114.28 Y114.28 Z114.28 E97
 M500
 ```
+**18. Homing the printer now causes the print head to move down slightly immediately afterwards, my printer didn't use to do this before**
+This is normal.
+Stock marlin has a feature for deltas that causes the printhead to move to a "safe clipping distance" after homing.  Delta kinematics prevent the printhead from moving safely in the X-Y direction at maximum height since doing so will cause the tower carriages to bind when executing `G1 X0 Y50 Z125` for example.  This means the max height at full X-Y dimensions is about 107mm.  You may still print an object taller than this, provided that the top of the print volume is confined in a cone near the center of the build plate, but be aware that issuing a `G28` command after completion likely collide with your print since it automatically lowers to the safe clipping location, so you should remove this from your ending G-code for tall prints.
