@@ -2,14 +2,14 @@
 
 The binary of the Marlin4MPMD firmware is found under [firmware binaries](https://github.com/mcheah/Marlin4MPMD/tree/master/firmware%20binaries)\firmware.bin. Also in this folder is the two stock firmwares as provided by [mpminidelta.com](http://mpminidelta.com), these can be re-loaded at any time by the following instructions. To load the binary onto your printer:
 
-**Several people have had trouble formatting their SD cards using MacOS in a way that the printer can load the firmware.  At this time I recommend only formatting using Windows with the following settings:**
+**Several people have had trouble formatting their SD cards using MacOS in a way that the printer can load the firmware.  I have provided more detail on how to correctly format your cards under [[SD Cards]]**
 
 [[images/format_fat32.png]]
 
 
 ***
 
-1. Rename the appropriate firmware to firmware.bin, copy onto the SD card that came with your printer (or any appropriate <2GB FAT32 formatted microSD card).
+1. Rename the appropriate firmware to firmware.bin, copy onto the SD card that came with your printer (or any appropriate FAT32 formatted microSD card, see [[SD Cards]] for more info).
 2. Also copy the fcupdate.flg file as well
 3. Eject the SD card safely from your computer.
 4. Power off your Monoprice Mini Delta Printer
