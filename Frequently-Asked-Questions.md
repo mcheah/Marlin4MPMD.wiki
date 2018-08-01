@@ -121,3 +121,6 @@ Stock marlin has a feature for deltas that causes the printhead to move to a "sa
 
 **19. My prints are still freezing halfway through the print!  I'm printing from SD and it keeps happening**
 Check the g-code file written to your SD card.  If it has a bunch of garbage UUUUUU/ JJJJJJ characters at the end of the file then the SD card is corrupting you writes when copying data to it.  Make sure you properly eject the card when removing it from your computer, or try switching to a different card than the one Monoprice provides with the printer.  Not all cards are compatible see [[SD Cards]] for more information.
+
+**20. The extruder menu doesn't seem to work right.**
+This is a known bug, initially when enabling the LCD, the extruder menu would get triggered accidentally which switches the printer to relative mode.  This wreaks havoc if it occurs during the middle of a print, so I disabled it.  If it becomes a big enough issue, I'll re-enable it at some point after devising a way to prevent it from happening accidentally in the middle of a print.
