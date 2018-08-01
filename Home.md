@@ -1,6 +1,8 @@
 Welcome to the Marlin4MPMD wiki!
 I'll be slowly adding in documentation to catalog the differences, known bugs, and other changes from the stock firmware
 
+[[SD Cards]]
+
 [[Installation]]
 
 [[Frequently Asked Questions]]
