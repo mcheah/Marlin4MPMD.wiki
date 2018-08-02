@@ -93,7 +93,7 @@ Each value in the matrix is output as a single floating point number representin
 Because the bed is circular and not a perfect square, not all locations are actually probeable.  Points that are actually probed are represented by \[brackets\] around the offset.  The other locations are extrapolated based on the numbers around them.  The individual mesh values can be adjusted by indexing using their I,J coordinates.  These are not the actual X,Y coordinates in mm, but rather the integer indexes from 0-6.  See the diagram below for more details.<br/>
 ```
   I Index     0      1      2      3       4      5     6
-            T1 IIIP             -Y,45mm                 T2
+            T1 IIIP             -Y,-45mm                 T2
 J Index  0  -0.03  -0.24  -0.37 [-0.35] -0.21  -0.01   0.09
          1   0.23  -0.01  [0.02][-0.02] [0.07]  0.08   0.03
          2   0.26 [ 0.21] [0.17][ 0.14] [0.23][ 0.12] -0.08
@@ -101,7 +101,7 @@ J Index  0  -0.03  -0.24  -0.37 [-0.35] -0.21  -0.01   0.09
          4   0.03 [-0.00] [0.12][ 0.22] [0.18][-0.13] -0.22
          5  -0.19  -0.16  [0.09][ 0.14] [0.13] -0.22  -0.44
          6  -0.35  -0.09   0.03 [-0.03] 0.05   -0.06  -0.48
-                                +Y,-45mm T3              !LCD
+                                +Y,+45mm T3              !LCD
 
 ```
 
