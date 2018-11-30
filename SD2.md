@@ -58,8 +58,7 @@ Make sure you backup all useful files from your SD card before formatting, as th
 6. Assign a drive letter, click Next
 7. Select FAT32, fill in the appropriate Allocation unit size as listed above (SDHC card will give an error if you try to go to low), then click next
 8. Click finish, now you're done.
-
-[[images/WinDisk1.png]]
+![Hello](images/WinDisk1.png)
 
 [[images/WinDisk2.png]]
 
