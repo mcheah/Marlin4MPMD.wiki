@@ -9,6 +9,8 @@ I'll be slowly adding in documentation to catalog the differences, known bugs, a
 
 [[Mesh Leveling and other Calibration|Calibration]]
 
+[[Migration]]
+
 [[Known Bugs]]
 
 [[Compilation and Build Environment|Build]]
