@@ -5,7 +5,8 @@ All calibration commands are issued through a terminal program such as Octoprint
 Before starting issue `M503` to see what your current settings are.  Ideally you should have saved a copy of the settings from your stock firmware before updating to Marlin4MPMD.  You can use these settings as a starting point, with the exception of the M301 and M304 PID settings.  These are not comparable to stock firmware.  Before beginning you should zero out `M666 X0 Y0 Z0`, `M206 X0 Y0 Z0` and `M421 C`
 
 **IMPORTANT CALIBRATION NOTE**<br/>
-EEPROM is not currently implemented on this firmware.  Instead using `M500/M501` writes/reads to a special script on the SD card of your printer (M_CFG.G) that is read on startup of the printer.  This means that if you do not have a correctly formatted SD card inserted when saving/loading settings, all of your hard work calibrating will be lost.  This also means that if you switch SD cards frequently, this same M_CFG.G file must be present on every SD card, and that if you swap cards between machines settings may be misconfigured or overwritten inadvertently.
+**Fixed in 1.3.3**<s>
+EEPROM is not currently implemented on this firmware.  Instead using `M500/M501` writes/reads to a special script on the SD card of your printer (M_CFG.G) that is read on startup of the printer.  This means that if you do not have a correctly formatted SD card inserted when saving/loading settings, all of your hard work calibrating will be lost.  This also means that if you switch SD cards frequently, this same M_CFG.G file must be present on every SD card, and that if you swap cards between machines settings may be misconfigured or overwritten inadvertently.</s>
 
 ## Steps per mm
 Check the values from the stock firmware before flashing.  You want to use the values from [this table](https://www.mpminidelta.com/howto/steps_per_unit_mm) depending on which revision of the hardware you have.
@@ -50,9 +51,46 @@ Recv: Bed X: -43.30 Y: -25.50 Z: 0.19
 Recv: Bed X: 43.30 Y: -25.50 Z: 0.12
 Recv: Bed X: 0.00 Y: 50.00 Z: 0.24
 ``` 
-
+**New in 1.3.3**
+Automatic probing of the three tower points and the center point can be done using `G33 V3 D R<radius>`.  This will print the probe offsets for all 4 points without changing any settings.  This is a convenient way to tweak the `M665/M666` settings manually
 ### M666 Delta Endstop Calibration
 We will ignore the center point for now, instead, the goal is to make the three points directly in front T1, T2, and T3 to read the same offset value.  You do this by changing the `M666 X<offset> Y<offset> Z<offset>` values in millimeters.  Applying a negative offset to a tower increases the probe value by around 85% of the offset value in mm.  You cannot apply a positive offset to lower the probed value.  This means that you should find the most positive probe value of the three towers (T3 in this case) and try to normalize the other two towers accordingly.  This will take several iterations to get right.  Getting things within 0.03mm or so is probably close enough.  In this example I tried using `M666 X-0.059 Y-0.14 Z0`
+
+**New in 1.3.3**
+Automatic calibration of `M666` endstop offsets can be done through the G33 command.  The calibration is done in a very rudimentary and iterative fashion and may require multiple runs for convergence.  It follows the logic described above.
+
+ ``` /**
+   * G33: Detailed Z probe, probes 3 towers and center point
+   *      uses data to automatically set M666 values on each iteration
+   *
+   *	  Calibration will measure the probe distances on the three towers
+   *	  and try to make them equal to compensate for bed tilt.  Calculation is
+   *	  as follows:
+   *	  1. Measure all three tower points
+   *	  2. Calculate the error from each tower point from the highest tower point
+   *	  3. Multiply this error by 1/(Adjustment factor)
+   *	  4. Subtract this value from the current endstop value
+   *	  5. Adjust all endstops so that the highest point has a endstop adjust of 0
+   *
+   * Parameters With M666 Auto tune:
+   *
+   *  R  Sets the radial distance from the center of the bed for the 3
+   *     tower probes
+   *     Example: "G33 R50"
+   *
+   *  C  Clears the M666 endstop settings before probing
+   *
+   *  A  Error adjustment factor. Errors are divided by this factor to determine
+   *  	 the next endstop adjust
+   *  D  DryRun.  Probes points without altering M666 settings
+   *
+   *
+   * Global Parameters:
+   *
+   * 	 Prior M666 endstop values saved in endstop_adj are used for this probe
+   *
+   */ 
+   ```
 
 ### M665 Delta Radius Calibration
 After you have dialed in the three tower values to be fairly close to each other, the next step is to bring the center point in line with the three tower probe values by adjusting the `M665 R<length>` parameter.  Perform the same script as above to probe the three tower points and the center.  Take the average of the three tower values (let's assume 0.24mm for now) and then subtract that from the probe value at the center point.  If you need to bring DOWN the tower values (subtraction result is positive), then you need to increase the `M665 R` value.  If you need to bring UP the tower values (subtraction result is negative), then you need to decrease the `M665 R` value.  You should not make changes more than around 1mm at a time.  Setting too large a radius can result in the print head moving outside the platform and crashing.  You can avoid this by adjusting your points to be closer to the center of the platform.  After completing this calibration you should have all four probed points within around 0.03mm of each other.

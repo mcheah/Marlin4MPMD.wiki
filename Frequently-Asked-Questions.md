@@ -4,7 +4,9 @@ Because there are a great number of subtle (and not-so-subtle differences) betwe
 **1. What's the story with the two firmwares, which one should I use?**
 
 The stock power supply is underrated for the current drawn from both bed and hot end heaters.  If you attempt to heat both at the same time, it will trigger a thermal shutdown of the power supply and reboot the board.  I developed a special firmware to prevent this situation to allow use of the stock 5A power supply. If you have upgraded to a 10A power supply, use the "firmware_10ALimit.bin" file to allow faster heating and a higher max bed temperature. Otherwise, use the "firmware_5ALimit.bin" file, which should still heat the bed faster, but will respect the 5A limit of the power supply.
+
 **Added 1.2.2** Users with a stock firmware version greater than v43 should use the _v43+ binaries, as these update the default `M92` steps per mm values.  Although the printer should now detect and re-configure if it detects misconfigured `M92` values
+**Added 1.3.3** There's a special fastSPI.bin file that provides support for 16x SPI clock speeds which can provide faster transfer speeds to SD card.  This requires resoldering a connection on your mainboard and will not work on stock printers.  Message me on gitter if you want more details
 
 **2. My PID settings from before are not acting as expected, what gives?**
 
@@ -21,6 +23,7 @@ Use [M301](https://www.reprap.org/wiki/G-code#Marlin) to set these values for th
 
 **Fixed as of 1.2.2**
 <s>
+
 **3. The LED turns red on startup, does this mean the bed switch is stuck on?**
 The printer has an RGB LED on the board that can be controlled by software.  The bed switches do not turn red when activated anymore.
 
@@ -29,12 +32,16 @@ The printer has an RGB LED on the board that can be controlled by software.  The
 * green flashing irregularly : this is a status indicator to show that printer has data to send to the PC
 * green solid : the printer is waiting for a PC connection.  Start a connection with octoprint, pronterface, cura, etc to clear this LED.  Alternatively you can unplug the USB connection and this will get cleared.  On startup, if the USB is plugged in but the application has not connected, the printer can get hung up with this LED and the LCD GUI will be unavailable.  Disconnect the USB cable on powerup to prevent this
 * very fast flashing pink/yellow/white/ or red : A hard fault has occurred that will require power cycling the printer.  The heaters are disabled, but the hot end may still be hot.  It is advised to remove the USB cable and power cycle the machine when this happens.  Please submit an [issue](https://github.com/mcheah/Marlin4MPMD/issues) if this happens to describe what you were doing at the time of failure
+* **new as of 1.3.3** fast pink blinking : binary data transfer is in progress
+
+**Fixed as of 1.3.3**
 
 **4. I got an error when reading/writing from the EEPROM.  <s>Also the print screen turns on when the M501 command is run.</s>  What's going on here?**
+<s>
 The MPMD does not have a physical EEPROM on the board.  I suspect that the stock firmware programmed the internal flash ROM to store EEPROM settings.  Rather than implement this functionality directly I instead used `M500/M501` to write/read a file on the SD card called `M_CFG.G`.  This is stored in the root directory. All settings and the mesh grid are implemented by standard G-codes that are effectly read from a script when `M501` is run, I suggest you open the file on the SD card to understand the format of what's being run.  This implementation results in the following behaviors:
 <s>* `M501` is not run on powerup automatically.  This is because the SD card may not be present initially so the user is required to run it manually.  I recommend putting `M501` and `M73 P100` into your "Before print job starts" or "After connection to printer is established" GCode scripts of octoprint to automatically run M501.  In a future version I will automate this behavior.</s>
 * `M501` cannot be run from inside of another g-code script.  Because it is implemented as running a script, running M501 will effectively change the script name and run that instead.  As noted above, I recommend manually calling M501 on powerup or placing it in the octoprint GCode scripts
-* `M501/M500` requires the SD card to be inserted and properly initialized.  If you get an error, typically this can be fixed by inserting the SD card and running `M22` to deinitialize the card followed by `M21` to reinitialize the card.  Then `M501/M500` should work correctly.  If you still have issues, make sure your SD card is one of the supported <2GB cards formatted with FAT32 with a 512 byte allocation size. See [[SD Cards]] for more info
+* `M501/M500` requires the SD card to be inserted and properly initialized.  If you get an error, typically this can be fixed by inserting the SD card and running `M22` to deinitialize the card followed by `M21` to reinitialize the card.  Then `M501/M500` should work correctly.  If you still have issues, make sure your SD card is one of the supported <2GB cards formatted with FAT32 with a 512 byte allocation size. See [[SD Cards]] for more info</s>
 
 **5. The LCD screen keeps switching to the build status screen when I'm running g-code from the terminal, how do I get out without hitting cancel?**
 The LCD is programmed to switch to the build status screen when `M109`, `M190`, or `M24` are run from the terminal.  This is done because the LCD GUI will issue a timeout command after about 25 minutes to turn off the hot end and stepper motors when it is not on the build status screen.  Normally this screen is only present during a print from the SD card since it uses the bytes printed / file size to determine the progress perecentage, but that information is not available when printing from USB.  I've added support for the `M73 P\<%>` command to allow you to set the percentage manually in the g-code file.  You can use a plugin like [m73progress](https://plugins.octoprint.org/plugins/m73progress/) to octoprint to synchronize the build status screen.
@@ -42,13 +49,15 @@ The LCD is programmed to switch to the build status screen when `M109`, `M190`, 
 Additionally if you issue `M73 P0` it will manually trigger the build status screen and issuing `M73 P100` will trigger the build complete screen.  Issue `M73 P100` to get out of the build screen manually.  If you have trouble with the LCD being out of sync with the print from pronterface or cura, you can put `M73 P0` to your start g-code and `M73 P100` to your end g-code.
 
 **6. All the filenames listed on the SD card look garbled, what's going on?**
+
+**fixed in 1.3.3**<s>
 I used a different library for the SD than the standard arduino one.  Most functionality should work the same, you should be able to upload to SD from pronterface/octoprint/cura, but there are a few limitations:
 - Long file names are not supported, they will be truncated with ~1,~2, etc to 8 characters for the name 3 characters for the extension
 - only .g and .gco file extensions are supported.  Unfortunately .gcode files won't show up on the lcd
 - Browsing folders by the LCD GUI is not supported.  Place all your files in the root folder
 - No more than 48 files in the root folder are supported.
 - Automatic card detection is not enabled.  You must manually issue an `M22` command when removing the card and then `M21` when inserting a new card.  To test whether the card has been properly initialized, insert the card issue `M22`, `M21`, then `M20` to list all the files available on the card.  If nothing shows up then you may need to reformat the card to FAT32 with 512 byte allocation size.  This effects `M500/M501` as well, see above
-
+</s>
 **7. Is the built-in wifi supported?**
 Kind of.  If you've already set the IP address up, you can continue to access the page there to view status, change temperatures, but SD card upload, as well as telnet are not supported.  The wifi stuff never really worked great from the stock firmware to begin with so I didn't think it was worth it to spend a lot of effort here.  You will likely get a better experience running from Octoprint anyway
 
@@ -87,7 +96,7 @@ I added a safety feature to automatically home the hot end and turn the fan on f
 
 **14. The I get a heat failure: bed error that kills the connection at the beginning of my prints sometimes?  What's going on?**
 
-**This is hopefully fixed in 1.2.2**
+**This is hopefully fixed in 1.3.3**
 
 Because thermal runway protection is enabled, if the printer detects that the temperature being commanded differs too greatly from the set temp for an extended period of time the printer considers this a fault and shuts down.  This can happen while slewing the hot end after setting the bed temperature (especially to high temps).  In the 5A firmware, the printer cannot deliver power to both the hot end and the bed at the same time so it limits the bed PWM duty cycle to 100% - <hot end duty %>.  When slewing the hot end from room temp, it will effectively cut off the bed heater for some time, which causes the bed temp to drop.  Typically this is not a problem at PLA temps (200/50C) as the bed recovers fast enough to not trigger thermal runaway.  This is being looked into and will be fixed in a future release but for now you can try the following:
 - Upgrade to a 10A power supply and use the firmware_10ALimit.bin to allow heating both at the same time
@@ -102,7 +111,7 @@ I've changed the way mesh bed leveling is done compared to the stock firmware.  
 `G29 P0` will do a single point probe of the delta height, this is the preferred method to tune your printer on every new print since it will keep your saved mesh grid intact.
 
 **16. Do I still need the Malyan Connection Fix plugin for Octoprint?**
-No, I do not believe so.  I use a different USB serial driver that does not have the same issues with python connection issues.
+No, although it doesn't seem to hurt anything.  I use a different USB serial driver that does not have the same issues with python connection issues.
 
 **17. I want to revert to the stock firmware, how do I do that?**
 To revert to the stock firmware, you will need to rename [stock V37 firmware.bin](
@@ -118,9 +127,12 @@ M500
 **18. Homing the printer now causes the print head to move down slightly immediately afterwards, my printer didn't use to do this before**
 This is normal.
 Stock marlin has a feature for deltas that causes the printhead to move to a "safe clipping distance" after homing.  Delta kinematics prevent the printhead from moving safely in the X-Y direction at maximum height since doing so will cause the tower carriages to bind when executing `G1 X0 Y50 Z125` for example.  This means the max height at full X-Y dimensions is about 107mm.  You may still print an object taller than this, provided that the top of the print volume is confined in a cone near the center of the build plate, but be aware <s>that issuing a `G28` command after completion likely collide with your print since it automatically lowers to the safe clipping location, so you should remove this from your ending G-code for tall prints.</s>**Fixed in 1.2.2**
+This behavior can be disabled by issuing `G28 S0`.  This skips the safe homing drop after G28 until the printer is reset
 
 **19. My prints are still freezing halfway through the print!  I'm printing from SD and it keeps happening**
 Check the g-code file written to your SD card.  If it has a bunch of garbage UUUUUU/ JJJJJJ characters at the end of the file then the SD card is corrupting you writes when copying data to it.  Make sure you properly eject the card when removing it from your computer, or try switching to a different card than the one Monoprice provides with the printer.  Not all cards are compatible see [[SD Cards]] for more information.
 
 **20. The extruder menu doesn't seem to work right.**
+
+**Fixed in 1.3.3**
 This is a known bug, initially when enabling the LCD, the extruder menu would get triggered accidentally which switches the printer to relative mode.  This wreaks havoc if it occurs during the middle of a print, so I disabled it.  If it becomes a big enough issue, I'll re-enable it at some point after devising a way to prevent it from happening accidentally in the middle of a print.
