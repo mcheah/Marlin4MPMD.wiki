@@ -21,6 +21,7 @@ Use [M303 S\<TEMP\> C\<CYCLES\>](https://www.reprap.org/wiki/G-code#M303:_Run_PI
 Use [M303 E-1 S\<TEMP\> C\<CYCLES\>](https://www.reprap.org/wiki/G-code#M303:_Run_PID_tuning) to auto-tune the PID settings for the bed.
 Use [M301](https://www.reprap.org/wiki/G-code#Marlin) to set these values for the hot end and and [M304](https://www.reprap.org/wiki/G-code#M304:_Set_PID_parameters_-_Bed) to set the appropriate values and [M500](https://www.reprap.org/wiki/G-code#M500:_Store_parameters_in_non-volatile_storage) to save them.
 
+You can automatically apply PID values post auto tune by adding the `U1` parameter to the end of your `M303` command.
 **Fixed as of 1.2.2**
 <s>
 
