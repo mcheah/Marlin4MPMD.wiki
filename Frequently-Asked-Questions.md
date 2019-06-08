@@ -137,3 +137,8 @@ Check the g-code file written to your SD card.  If it has a bunch of garbage UUU
 
 **Fixed in 1.3.3**
 This is a known bug, initially when enabling the LCD, the extruder menu would get triggered accidentally which switches the printer to relative mode.  This wreaks havoc if it occurs during the middle of a print, so I disabled it.  If it becomes a big enough issue, I'll re-enable it at some point after devising a way to prevent it from happening accidentally in the middle of a print.
+
+**21. I copied all of my settings over from the stock firmware and now I'm getting a lot of temperature instability and my prints stutter when printing**
+Not all settings correlate 1:1 with the stock firmware and may cause some weirdness.  In particular the `M301` and `M304` PID settings are not comparable because the time scale does not match the stock printer.  See note #2 above for more details, but try copying the default values after running `M502` or tune with M303 to autotune PID.
+
+The second setting you should NOT copy over is the `M665 S` parameter.  Marlin4MPMD does not support delta segments more than 200 segments per second, reducing to 120mm/sec may further reduce stuttering and increase print speed in certain scenarios.
