@@ -14,3 +14,5 @@ I'll be slowly adding in documentation to catalog the differences, known bugs, a
 [[Known Bugs]]
 
 [[Compilation and Build Environment|Build]]
+
+[[Donations]]
