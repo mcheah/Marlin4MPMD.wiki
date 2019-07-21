@@ -143,7 +143,7 @@ Not all settings correlate 1:1 with the stock firmware and may cause some weirdn
 
 The second setting you should NOT copy over is the `M665 S` parameter.  Marlin4MPMD does not support delta segments more than 200 segments per second, reducing to 120mm/sec may further reduce stuttering and increase print speed in certain scenarios.
 
-**22. The print head slams into the base of the printer when I home!  WTF! what gives?  When I reflash the printer it doesn't fix this!
+**22. The print head slams into the base of the printer when I home!  WTF! what gives?  When I reflash the printer it doesn't fix this!**
 See [this issue](https://github.com/mcheah/Marlin4MPMD/issues/33) for more details.  The gist is that Monoprice is now shipping printers with inverted motor lines and issue `M562 XYZE` from the factory.  This setting is retained in EEPROM however, and is not retained when re-flashing the printer.  Currently Marlin4MPMD has no equivalent command.  The current fix is to provide a negative number for steps / mm, for example `M92 X-114.28 Y-114.28 Z-114.28 E-97`.  This is a known issue and will be fixed in a future release when I get around to it.
 
 ## Donations
