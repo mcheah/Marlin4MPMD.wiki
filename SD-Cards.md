@@ -22,6 +22,7 @@ SD cards for the Monoprice Mini Delta are finicky for several reasons.  There is
 - Monoprice supplied blank card, 128MB
 - Monoprice supplied blank card, 1GB
 - Microcenter branded card, 16GB
+- [Kingston, 8GB](https://amzn.to/2FWmb74)(courtesy of ApexProxy) 
 
 *Tested cards that are known NOT working:*
 - Sandisk Ultra card, 128GB
