@@ -4,6 +4,8 @@ All calibration commands are issued through a terminal program such as Octoprint
 
 Before starting issue `M503` to see what your current settings are.  Ideally you should have saved a copy of the settings from your stock firmware before updating to Marlin4MPMD.  You can use these settings as a starting point, with the exception of the M301 and M304 PID settings.  These are not comparable to stock firmware.  Before beginning you should zero out `M666 X0 Y0 Z0`, `M206 X0 Y0 Z0` and `M421 C`
 
+**Note:** Some Mini Deltas come with motors with the opposite polarity to the ones this firmware was originally written for. Please be sure to run `M503` on the *stock* firmware *before* you flash Marlin4MPMD and note whether you see `Invert axis: M562 XYZE`. If so, you will most likely have to rewire your printer to swap the polarity of the motor connections. Please see [this issue](https://github.com/mcheah/Marlin4MPMD/issues/33) for more details.
+
 **IMPORTANT CALIBRATION NOTE**<br/>
 **Fixed in 1.3.3**<s>
 EEPROM is not currently implemented on this firmware.  Instead using `M500/M501` writes/reads to a special script on the SD card of your printer (M_CFG.G) that is read on startup of the printer.  This means that if you do not have a correctly formatted SD card inserted when saving/loading settings, all of your hard work calibrating will be lost.  This also means that if you switch SD cards frequently, this same M_CFG.G file must be present on every SD card, and that if you swap cards between machines settings may be misconfigured or overwritten inadvertently.</s>
