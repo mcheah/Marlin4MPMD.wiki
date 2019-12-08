@@ -22,13 +22,15 @@ Use [M303 E-1 S\<TEMP\> C\<CYCLES\>](https://www.reprap.org/wiki/G-code#M303:_Ru
 Use [M301](https://www.reprap.org/wiki/G-code#Marlin) to set these values for the hot end and and [M304](https://www.reprap.org/wiki/G-code#M304:_Set_PID_parameters_-_Bed) to set the appropriate values and [M500](https://www.reprap.org/wiki/G-code#M500:_Store_parameters_in_non-volatile_storage) to save them.
 
 You can automatically apply PID values post auto tune by adding the `U1` parameter to the end of your `M303` command.
-**Fixed as of 1.2.2**
-<s>
 
-**3. The LED turns red on startup, does this mean the bed switch is stuck on?**
+**Fixed as of 1.2.2**
+
+
+<s>**3. The LED turns red on startup, does this mean the bed switch is stuck on?**
 The printer has an RGB LED on the board that can be controlled by software.  The bed switches do not turn red when activated anymore.
 
-* Red : normal operation, this is set when the printer starts up</s>
+* <s>Red : normal operation, this is set when the printer starts up</s>
+* Red : normal operation, this is set when the bed switches are depressedp</s>
 * White flashing : this indicates the bootloader is re-flashing the firmware.  To prevent this from happening, delete firmware.bin from the SD card manually, or issue `M30 firmware.bin`
 * green flashing irregularly : this is a status indicator to show that printer has data to send to the PC
 * green solid : the printer is waiting for a PC connection.  Start a connection with octoprint, pronterface, cura, etc to clear this LED.  Alternatively you can unplug the USB connection and this will get cleared.  On startup, if the USB is plugged in but the application has not connected, the printer can get hung up with this LED and the LCD GUI will be unavailable.  Disconnect the USB cable on powerup to prevent this
