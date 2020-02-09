@@ -9,3 +9,5 @@ There are a number of stock features that have not been implemented. They all sh
 * LCD GUI browsing of SD card folders isn't supported, all g-code must be stored in the root directory
 * **Fixed in 1.3.3** <s>LCD GUI browsing of SD card only supports short file names (8+3 characters) and no more than 48 files</s>
 * SOME wifi functionality may be available given that you have already set up the IP address previously, but loading g-code or running arbitrary functions over WIFI are not supported. If you're reading this, I'm going to guess that you're already using something like octoprint already
+
+* Bed PID values are not currently saved to EEPROM, so in the event that you've changed the bed heater or want to tune the values for some reason (The default bed PID values should work great for most people), you will need to include the values in your start Gcode.  See: [#53](https://github.com/mcheah/Marlin4MPMD/issues/53)
