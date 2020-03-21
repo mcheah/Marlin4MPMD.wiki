@@ -1,18 +1,3 @@
-Welcome to the Marlin4MPMD wiki!
-I'll be slowly adding in documentation to catalog the differences, known bugs, and other changes from the stock firmware
+This repository is no longer maintained, please use @aegean-odyssey's Marlin 1.1.9 port
 
-[[SD Cards]]
-
-[[Installation]]
-
-[[Frequently Asked Questions]]
-
-[[Mesh Leveling and other Calibration|Calibration]]
-
-[[Migration]]
-
-[[Known Bugs]]
-
-[[Compilation and Build Environment|Build]]
-
-[[Donations]]
+https://github.com/aegean-odyssey/mpmd_marlin_1.1.x
